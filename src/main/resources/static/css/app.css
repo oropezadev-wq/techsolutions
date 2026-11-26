@@ -1,0 +1,35 @@
+body {
+    background: #f6f7f9;
+}
+
+.tarjeta {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: .5rem;
+    padding: 1.25rem;
+}
+
+.login {
+    max-width: 380px;
+    margin: 8vh auto 0;
+}
+
+.tabla-numeros td.num,
+.tabla-numeros th.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cifra {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.estado {
+    font-size: .8rem;
+}
+
+.ayuda {
+    font-size: .85rem;
+    color: #6c757d;
+}

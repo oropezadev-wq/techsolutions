@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | TechSolutions'">TechSolutions</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar(activo)" class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" th:href="@{/}">TechSolutions</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Mostrar menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'catalogo'} ? 'active'" th:href="@{/catalogo}">Catálogo</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'nuevo'} ? 'active'" th:href="@{/pedidos/nuevo}">Nuevo pedido</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'pedidos'} ? 'active'" th:href="@{/pedidos}">Pedidos</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'productos'} ? 'active'" th:href="@{/productos}">Stock</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'reportes'} ? 'active'" th:href="@{/reportes}">Reportes</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'configuracion'} ? 'active'" th:href="@{/configuracion}">Configuración</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-3" th:if="${usuarioActual != null}">
+                <a class="nav-link text-light" th:href="@{/notificaciones}">
+                    Avisos <span class="badge bg-light text-dark" th:text="${avisosPendientes}">0</span>
+                </a>
+                <span class="text-light small">
+                    <span th:text="${usuarioActual.nombre}">Usuario</span>
+                    (<span th:text="${usuarioActual.rol.nombre}">Rol</span>)
+                </span>
+                <form th:action="@{/salir}" method="post" class="m-0">
+                    <button class="btn btn-outline-light btn-sm" type="submit">Salir</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div th:fragment="mensajes">
+    <div class="alert alert-success alert-dismissible" role="alert" th:if="${mensaje}">
+        <span th:text="${mensaje}">Listo</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+    <div class="alert alert-danger alert-dismissible" role="alert" th:if="${error}">
+        <span th:text="${error}">Error</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+</div>
+
+<footer th:fragment="footer" class="border-top mt-5 py-3 small text-body-secondary">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-1">
+        <span>TechSolutions S.A. &middot; Gestión de ventas, inventario y reportes</span>
+        <span>Proyecto académico &middot; IDAT</span>
+    </div>
+</footer>
+
+<th:block th:fragment="scripts">
+    <script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</th:block>
+
+</body>
+</html>

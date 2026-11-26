@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Stock')}"></head>
+<body>
+<nav th:replace="~{fragmentos/layout :: navbar('productos')}"></nav>
+<main class="container">
+    <h1 class="h3">Stock de productos</h1>
+    <p class="ayuda">Si el stock baja del mínimo, el sistema avisa al Gerente y a Compras.</p>
+    <div th:replace="~{fragmentos/layout :: mensajes}"></div>
+    <div class="tarjeta table-responsive">
+        <table class="table align-middle tabla-numeros mb-0">
+            <thead>
+            <tr>
+                <th>Código</th>
+                <th>Producto</th>
+                <th class="num">Stock</th>
+                <th>Stock mínimo</th>
+                <th>Reponer</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${productos}" th:classappend="${p.stockBajo} ? 'table-warning'">
+                <td th:text="${p.codigo}">CMP-001</td>
+                <td>
+                    <span th:text="${p.nombre}">Producto</span>
+                    <span class="badge text-bg-warning" th:if="${p.stockBajo}">Stock bajo</span>
+                </td>
+                <td class="num" th:text="${p.stock}">0</td>
+                <td>
+                    <form class="d-flex gap-1" th:action="@{/productos/{c}/minimo(c=${p.codigo})}" method="post">
+                        <label class="visually-hidden" th:for="'m-' + ${p.codigo}">Stock mínimo</label>
+                        <input class="form-control form-control-sm" style="width: 80px" type="number" min="0" name="stockMinimo" th:id="'m-' + ${p.codigo}" th:value="${p.stockMinimo}">
+                        <button class="btn btn-sm btn-outline-dark" type="submit">Guardar</button>
+                    </form>
+                </td>
+                <td>
+                    <form class="d-flex gap-1" th:action="@{/productos/{c}/reponer(c=${p.codigo})}" method="post">
+                        <label class="visually-hidden" th:for="'r-' + ${p.codigo}">Cantidad a reponer</label>
+                        <input class="form-control form-control-sm" style="width: 80px" type="number" min="1" name="cantidad" th:id="'r-' + ${p.codigo}" value="10">
+                        <button class="btn btn-sm btn-outline-dark" type="submit">Reponer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragmentos/layout :: footer}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+</body>
+</html>

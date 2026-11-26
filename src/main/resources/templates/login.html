@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Iniciar sesión')}"></head>
+<body>
+<main class="container">
+    <div class="login tarjeta">
+        <h1 class="h4 mb-1">TechSolutions</h1>
+        <p class="ayuda mb-4">Gestión de ventas, inventario y reportes</p>
+        <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}">Error</div>
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label class="form-label" for="usuario">Usuario</label>
+                <input class="form-control" id="usuario" name="usuario" th:value="${usuario}" required autofocus>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="clave">Contraseña</label>
+                <input class="form-control" id="clave" name="clave" type="password" required>
+            </div>
+            <button class="btn btn-dark w-100" type="submit">Ingresar</button>
+        </form>
+        <p class="ayuda mt-3 mb-0">Usuarios de prueba: admin, gerente, contador, compras y vendedor. Contraseña: 123</p>
+    </div>
+</main>
+</body>
+</html>

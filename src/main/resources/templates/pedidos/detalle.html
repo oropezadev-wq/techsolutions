@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Pedido')}"></head>
+<body>
+<nav th:replace="~{fragmentos/layout :: navbar('pedidos')}"></nav>
+<main class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h1 class="h3 mb-0">Pedido <span th:text="${pedido.codigo}">P-00001</span></h1>
+            <span class="ayuda" th:text="${pedido.cliente} + ' · ' + ${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')} + ' · vendedor: ' + ${pedido.vendedor}">Cliente</span>
+        </div>
+        <span class="badge text-bg-dark fs-6" th:text="${pedido.estado.nombre}">Creado</span>
+    </div>
+    <div th:replace="~{fragmentos/layout :: mensajes}"></div>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="tarjeta">
+                <table class="table tabla-numeros">
+                    <thead>
+                    <tr><th>Producto</th><th class="num">Cant.</th><th class="num">Precio</th><th class="num">Subtotal</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="l : ${pedido.lineas}">
+                        <td th:text="${l.producto.nombre}">Producto</td>
+                        <td class="num" th:text="${l.cantidad}">1</td>
+                        <td class="num" th:text="'S/ ' + ${#numbers.formatDecimal(l.precioUnitario, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td>
+                        <td class="num" th:text="'S/ ' + ${#numbers.formatDecimal(l.subtotal, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td>
+                    </tr>
+                    </tbody>
+                    <tfoot>
+                    <tr><td colspan="3" class="num">Subtotal</td><td class="num" th:text="'S/ ' + ${#numbers.formatDecimal(pedido.subtotal, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td></tr>
+                    <tr><td colspan="3" class="num" th:text="'Descuento (' + ${pedido.descuento} + ' %)'">Descuento</td><td class="num" th:text="'- S/ ' + ${#numbers.formatDecimal(pedido.montoDescuento, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td></tr>
+                    <tr class="fw-bold"><td colspan="3" class="num">Total</td><td class="num" th:text="'S/ ' + ${#numbers.formatDecimal(pedido.total, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td></tr>
+                    </tfoot>
+                </table>
+                <p class="mb-0"><strong>Pago:</strong> <span th:text="${pedido.pagado} ? ${pedido.pago} : 'Pendiente'">Pendiente</span></p>
+            </div>
+
+            <div class="tarjeta mt-3">
+                <h2 class="h6">Historial de acciones</h2>
+                <ol class="mb-0">
+                    <li th:each="c : ${historial}">
+                        <span th:classappend="${c.deshecho} ? 'text-decoration-line-through text-body-secondary'" th:text="${c.descripcion}">Acción</span>
+                        <span class="ayuda" th:text="'· ' + ${c.usuario} + ' · ' + ${#temporals.format(c.fecha, 'dd/MM HH:mm')}">usuario</span>
+                        <span class="badge text-bg-light border" th:if="${c.deshecho}">deshecha</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="tarjeta">
+                <h2 class="h6">Acciones</h2>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <form th:action="@{/pedidos/{n}/procesar(n=${pedido.numero})}" method="post">
+                        <button class="btn btn-dark" type="submit">Procesar</button>
+                    </form>
+                    <form th:action="@{/pedidos/{n}/cancelar(n=${pedido.numero})}" method="post">
+                        <button class="btn btn-outline-danger" type="submit">Cancelar pedido</button>
+                    </form>
+                    <form th:action="@{/pedidos/{n}/deshacer(n=${pedido.numero})}" method="post">
+                        <button class="btn btn-outline-dark" type="submit">Deshacer última acción</button>
+                    </form>
+                </div>
+                <form class="row g-2 align-items-end" th:action="@{/pedidos/{n}/descuento(n=${pedido.numero})}" method="post">
+                    <div class="col-7">
+                        <label class="form-label" for="porcentaje">Descuento (%)</label>
+                        <input class="form-control" id="porcentaje" name="porcentaje" type="number" min="0" max="50" step="0.5" value="5">
+                    </div>
+                    <div class="col-5 d-grid">
+                        <button class="btn btn-outline-dark" type="submit">Aplicar</button>
+                    </div>
+                </form>
+                <p class="ayuda mt-2 mb-0">Lo que se puede hacer depende del estado del pedido.</p>
+            </div>
+
+            <div class="tarjeta mt-3">
+                <h2 class="h6">Cobrar</h2>
+                <form th:action="@{/pedidos/{n}/pagar(n=${pedido.numero})}" method="post">
+                    <div class="mb-2">
+                        <label class="form-label" for="pasarela">Pasarela</label>
+                        <select class="form-select" id="pasarela" name="pasarela">
+                            <option th:each="pa : ${pasarelas}" th:value="${pa.nombre}" th:text="${pa.nombre} + ' (' + ${pa.datoCuenta} + ')'">Yape</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="cuenta">Celular o correo del cliente</label>
+                        <input class="form-control" id="cuenta" name="cuenta" placeholder="987654321 o correo@ejemplo.com">
+                    </div>
+                    <button class="btn btn-dark" type="submit" th:disabled="${#lists.isEmpty(pasarelas)}">Cobrar</button>
+                </form>
+                <p class="ayuda mt-2 mb-0">Solo aparecen las pasarelas habilitadas por el administrador.</p>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragmentos/layout :: footer}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+</body>
+</html>

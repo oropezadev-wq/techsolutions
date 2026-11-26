@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Reportes')}"></head>
+<body>
+<nav th:replace="~{fragmentos/layout :: navbar('reportes')}"></nav>
+<main class="container">
+    <h1 class="h3">Reporte financiero</h1>
+    <form class="row g-2 align-items-end mb-3" th:action="@{/reportes}" method="get">
+        <div class="col-auto">
+            <label class="form-label" for="periodo">Mes</label>
+            <input class="form-control" id="periodo" name="periodo" type="month" th:value="${periodo}">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-dark" type="submit">Ver reporte</button>
+        </div>
+    </form>
+    <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}">Error</div>
+
+    <th:block th:if="${reporte != null}">
+        <div class="alert alert-secondary" role="status" th:unless="${reporte.completo}">
+            Su rol solo permite ver el resumen. El reporte completo es para Gerente y Contador.
+        </div>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-3">
+                <div class="tarjeta"><div class="ayuda">Pedidos procesados</div><div class="cifra" th:text="${reporte.cantidadPedidos}">0</div></div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="tarjeta"><div class="ayuda">Ventas netas</div><div class="cifra" th:text="'S/ ' + ${#numbers.formatDecimal(reporte.ventasNetas, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</div></div>
+            </div>
+            <th:block th:if="${reporte.completo}">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="tarjeta"><div class="ayuda">Descuentos otorgados</div><div class="cifra" th:text="'S/ ' + ${#numbers.formatDecimal(reporte.descuentos, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</div></div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="tarjeta"><div class="ayuda">Por cobrar</div><div class="cifra" th:text="'S/ ' + ${#numbers.formatDecimal(reporte.porCobrar, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</div></div>
+                </div>
+            </th:block>
+        </div>
+
+        <th:block th:if="${reporte.completo}">
+            <div class="tarjeta mt-3">
+                <h2 class="h6">Cobrado por pasarela</h2>
+                <table class="table tabla-numeros mb-0">
+                    <tr th:each="e : ${reporte.cobradoPorPasarela}">
+                        <td th:text="${e.key}">Yape</td>
+                        <td class="num" th:text="'S/ ' + ${#numbers.formatDecimal(e.value, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="tarjeta mt-3 table-responsive">
+                <h2 class="h6">Detalle de pedidos</h2>
+                <table class="table tabla-numeros mb-0">
+                    <thead><tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>Pago</th><th class="num">Total</th></tr></thead>
+                    <tbody>
+                    <tr th:each="p : ${reporte.detalle}">
+                        <td th:text="${p.codigo}">P-00001</td>
+                        <td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy')}">01/01/2026</td>
+                        <td th:text="${p.cliente}">Cliente</td>
+                        <td th:text="${p.pagado} ? ${p.pago} : 'Pendiente'">Pendiente</td>
+                        <td class="num" th:text="'S/ ' + ${#numbers.formatDecimal(p.total, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </th:block>
+    </th:block>
+</main>
+<footer th:replace="~{fragmentos/layout :: footer}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+</body>
+</html>

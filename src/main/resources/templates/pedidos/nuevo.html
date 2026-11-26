@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Nuevo pedido')}"></head>
+<body>
+<nav th:replace="~{fragmentos/layout :: navbar('nuevo')}"></nav>
+<main class="container">
+    <h1 class="h3">Nuevo pedido</h1>
+    <p class="ayuda">Precios calculados con: <strong th:text="${estrategia.descripcion}">Precio estándar</strong>. Escriba la cantidad solo en los productos que lleva.</p>
+    <div th:replace="~{fragmentos/layout :: mensajes}"></div>
+
+    <form th:action="@{/pedidos}" method="post" class="tarjeta">
+        <div class="mb-3" style="max-width: 420px">
+            <label class="form-label" for="cliente">Cliente</label>
+            <input class="form-control" id="cliente" name="cliente" placeholder="Razón social o nombre (opcional)">
+        </div>
+        <div class="table-responsive">
+            <table class="table align-middle tabla-numeros">
+                <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th class="num">Precio</th>
+                    <th class="num">Stock</th>
+                    <th style="width: 120px">Cantidad</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${productos}">
+                    <td>
+                        <span th:text="${p.nombre}">Producto</span>
+                        <input type="hidden" name="codigo" th:value="${p.codigo}">
+                    </td>
+                    <td th:text="${p.categoria}">Cómputo</td>
+                    <td class="num" th:text="'S/ ' + ${#numbers.formatDecimal(estrategia.calcular(p, 1), 1, 'COMMA', 2, 'POINT')}">S/ 0.00</td>
+                    <td class="num" th:text="${p.stock}">0</td>
+                    <td>
+                        <label class="visually-hidden" th:for="'c-' + ${p.codigo}" th:text="'Cantidad de ' + ${p.nombre}">Cantidad</label>
+                        <input class="form-control form-control-sm" type="number" min="0" name="cantidad" value="0" th:id="'c-' + ${p.codigo}">
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <button class="btn btn-dark" type="submit">Crear pedido</button>
+        <a class="btn btn-outline-secondary" th:href="@{/pedidos}">Cancelar</a>
+    </form>
+</main>
+<footer th:replace="~{fragmentos/layout :: footer}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+</body>
+</html>

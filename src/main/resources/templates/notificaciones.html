@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Avisos')}"></head>
+<body>
+<nav th:replace="~{fragmentos/layout :: navbar('')}"></nav>
+<main class="container">
+    <h1 class="h3">Avisos de stock bajo</h1>
+    <p class="ayuda">Los reciben los roles Gerente y Compras.</p>
+    <div class="tarjeta">
+        <ul class="list-unstyled mb-0" th:unless="${#lists.isEmpty(notificaciones)}">
+            <li class="border-bottom py-2" th:each="n : ${notificaciones}">
+                <span th:text="${n.mensaje}">Mensaje</span>
+                <div class="ayuda" th:text="${#temporals.format(n.fecha, 'dd/MM/yyyy HH:mm')}">fecha</div>
+            </li>
+        </ul>
+        <p class="mb-0" th:if="${#lists.isEmpty(notificaciones)}">No tiene avisos.</p>
+    </div>
+</main>
+<footer th:replace="~{fragmentos/layout :: footer}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+</body>
+</html>

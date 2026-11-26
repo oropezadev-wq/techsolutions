@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Configuración')}"></head>
+<body>
+<nav th:replace="~{fragmentos/layout :: navbar('configuracion')}"></nav>
+<main class="container">
+    <h1 class="h3">Configuración</h1>
+    <div th:replace="~{fragmentos/layout :: mensajes}"></div>
+    <div class="alert alert-secondary" role="status" th:unless="${esAdministrador}">
+        Solo el administrador puede cambiar estos datos.
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-6">
+            <form class="tarjeta h-100" th:action="@{/configuracion/pasarelas}" method="post">
+                <h2 class="h6">Pasarelas de pago</h2>
+                <div class="form-check mb-2" th:each="pa : ${pasarelas}">
+                    <input class="form-check-input" type="checkbox" name="habilitadas" th:value="${pa.nombre}"
+                           th:id="'pa-' + ${pa.nombre}" th:checked="${configuracion.estaHabilitada(pa.nombre)}" th:disabled="${!esAdministrador}">
+                    <label class="form-check-label" th:for="'pa-' + ${pa.nombre}" th:text="${pa.nombre}">Yape</label>
+                </div>
+                <button class="btn btn-dark mt-2" type="submit" th:disabled="${!esAdministrador}">Guardar pasarelas</button>
+            </form>
+        </div>
+        <div class="col-lg-6">
+            <form class="tarjeta h-100" th:action="@{/configuracion/precios}" method="post">
+                <h2 class="h6">Estrategia de precios</h2>
+                <p class="ayuda">Vigente: <strong th:text="${estrategia.descripcion}">Precio estándar</strong></p>
+                <div class="form-check" th:each="t : ${tipos}">
+                    <input class="form-check-input" type="radio" name="tipo" th:value="${t}" th:id="'t-' + ${t}"
+                           th:checked="${t.name() == estrategia.nombre}" th:disabled="${!esAdministrador}">
+                    <label class="form-check-label" th:for="'t-' + ${t}" th:text="${t.descripcion}">Estándar</label>
+                </div>
+                <div class="row g-2 mt-2">
+                    <div class="col-6">
+                        <label class="form-label" for="porcentaje">Descuento (%)</label>
+                        <input class="form-control" id="porcentaje" name="porcentaje" type="number" min="0" max="90" step="0.5" value="10" th:disabled="${!esAdministrador}">
+                    </div>
+                    <div class="col-6 d-flex align-items-end">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="temporadaAlta" name="temporadaAlta" value="true" th:disabled="${!esAdministrador}">
+                            <label class="form-check-label" for="temporadaAlta">Temporada alta</label>
+                        </div>
+                    </div>
+                </div>
+                <p class="ayuda mt-2">El descuento se usa con la estrategia de descuento y la temporada con la de precio dinámico.</p>
+                <button class="btn btn-dark" type="submit" th:disabled="${!esAdministrador}">Guardar estrategia</button>
+            </form>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragmentos/layout :: footer}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+</body>
+</html>

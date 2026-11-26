@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Catálogo')}"></head>
+<body>
+<nav th:replace="~{fragmentos/layout :: navbar('catalogo')}"></nav>
+<main class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <h1 class="h3 mb-0">Catálogo de productos</h1>
+            <span class="ayuda">Precios con: <strong th:text="${estrategia.descripcion}">Precio estándar</strong></span>
+        </div>
+        <a class="btn btn-dark" th:href="@{/pedidos/nuevo}">Nuevo pedido</a>
+    </div>
+
+    <form class="row g-2 mb-3" th:action="@{/catalogo}" method="get">
+        <div class="col-md-6">
+            <label class="visually-hidden" for="texto">Buscar</label>
+            <input class="form-control" id="texto" name="texto" th:value="${texto}" placeholder="Buscar por nombre o código">
+        </div>
+        <div class="col-md-4">
+            <label class="visually-hidden" for="categoria">Categoría</label>
+            <select class="form-select" id="categoria" name="categoria">
+                <option value="">Todas las categorías</option>
+                <option th:each="c : ${categorias}" th:value="${c}" th:text="${c}" th:selected="${c == categoria}">Cómputo</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-outline-dark" type="submit">Filtrar</button>
+        </div>
+    </form>
+
+    <div class="row g-3">
+        <div class="col-sm-6 col-lg-4" th:each="p : ${pagina.productos}">
+            <div class="tarjeta h-100">
+                <div class="d-flex justify-content-between">
+                    <span class="badge text-bg-light border" th:text="${p.categoria}">Cómputo</span>
+                    <span class="ayuda" th:text="${p.codigo}">CMP-001</span>
+                </div>
+                <h2 class="h6 mt-2" th:text="${p.nombre}">Producto</h2>
+                <div class="cifra" th:text="'S/ ' + ${#numbers.formatDecimal(estrategia.calcular(p, 1), 1, 'COMMA', 2, 'POINT')}">S/ 0.00</div>
+                <div class="ayuda">
+                    Stock: <span th:text="${p.stock}">0</span>
+                    <span class="badge text-bg-warning" th:if="${p.stockBajo}">Stock bajo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p class="mt-3" th:if="${pagina.totalProductos == 0}">No hay productos con ese filtro.</p>
+
+    <nav class="d-flex justify-content-between align-items-center mt-4" aria-label="Páginas del catálogo">
+        <span class="ayuda" th:text="${pagina.totalProductos} + ' productos · página ' + ${pagina.numero} + ' de ' + ${pagina.totalPaginas}">0 productos</span>
+        <div class="btn-group">
+            <a class="btn btn-outline-dark" th:classappend="${!pagina.hayAnterior()} ? 'disabled'"
+               th:href="@{/catalogo(texto=${texto}, categoria=${categoria}, pagina=${pagina.numero - 1})}">Anterior</a>
+            <a class="btn btn-outline-dark" th:classappend="${!pagina.haySiguiente()} ? 'disabled'"
+               th:href="@{/catalogo(texto=${texto}, categoria=${categoria}, pagina=${pagina.numero + 1})}">Siguiente</a>
+        </div>
+    </nav>
+</main>
+<footer th:replace="~{fragmentos/layout :: footer}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+</body>
+</html>
