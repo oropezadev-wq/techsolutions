@@ -1,0 +1,44 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+hide empty members
+title Proxy: acceso a reportes financieros (RF3 y RF4)
+interface ServicioReportes <<Subject>> {
+  +generar(usuario: Usuario, periodo: YearMonth): ReporteFinanciero
+}
+class ServicioReportesReal <<RealSubject>> {
+  +generar(usuario: Usuario, periodo: YearMonth): ReporteFinanciero
+}
+class ServicioReportesProxy <<Proxy>> {
+  -real: ServicioReportesReal
+  -cache: Map<YearMonth, ReporteFinanciero>
+  +generar(usuario: Usuario, periodo: YearMonth): ReporteFinanciero
+  -puedeVerCompleto(usuario: Usuario): boolean
+}
+class Usuario {
+  -nombre: String
+  -rol: Rol
+}
+enum Rol {
+  ADMINISTRADOR
+  GERENTE
+  CONTADOR
+  COMPRAS
+  VENDEDOR
+}
+class ReporteController
+ReporteController --> ServicioReportes
+ServicioReportes <|.. ServicioReportesReal
+ServicioReportes <|.. ServicioReportesProxy
+ServicioReportesProxy --> ServicioReportesReal : lo crea solo cuando hace falta
+ServicioReportesProxy ..> Usuario : valida el rol
+Usuario --> Rol
+note bottom of ServicioReportesProxy
+  GERENTE y CONTADOR: reporte completo
+  Otros roles: solo el resumen
+  Sin sesión: acceso denegado
+end note
+@enduml

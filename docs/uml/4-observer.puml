@@ -1,0 +1,38 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+hide empty members
+title Observer: alertas de stock bajo (RF5 y RF6)
+class Producto <<Subject>> {
+  -nombre: String
+  -stock: int
+  -stockMinimo: int
+  -observadores: List<ObservadorStock>
+  +agregarObservador(o: ObservadorStock)
+  +quitarObservador(o: ObservadorStock)
+  +descontarStock(cantidad: int)
+  +setStockMinimo(minimo: int)
+  -notificar()
+}
+interface ObservadorStock <<Observer>> {
+  +stockBajo(producto: Producto)
+}
+class AlertaGerente <<ConcreteObserver>>
+class AlertaCompras <<ConcreteObserver>>
+class BandejaNotificaciones {
+  +agregar(rol: Rol, mensaje: String)
+  +deRol(rol: Rol): List<Notificacion>
+}
+Producto o--> "*" ObservadorStock
+ObservadorStock <|.. AlertaGerente
+ObservadorStock <|.. AlertaCompras
+AlertaGerente --> BandejaNotificaciones
+AlertaCompras --> BandejaNotificaciones
+note right of Producto
+  Si el stock baja del mínimo,
+  avisa a todos sus observadores
+end note
+@enduml

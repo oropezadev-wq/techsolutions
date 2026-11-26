@@ -1,0 +1,42 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+hide empty members
+title Adapter: pasarelas de pago (RF1 y RF2)
+interface PasarelaPago <<Target>> {
+  +pagar(monto: BigDecimal, cuenta: String): ResultadoPago
+  +getNombre(): String
+}
+class PagoService <<Client>> {
+  +cobrar(pedido: Pedido, pasarela: String, cuenta: String): ResultadoPago
+}
+class RegistroPasarelas {
+  -habilitadas: Map<String, Boolean>
+  +habilitar(nombre: String)
+  +deshabilitar(nombre: String)
+  +obtener(nombre: String): PasarelaPago
+}
+class PayPalAdapter <<Adapter>>
+class YapeAdapter <<Adapter>>
+class PlinAdapter <<Adapter>>
+class PayPalApi <<Adaptee>> {
+  +sendPayment(usd: double, email: String): boolean
+}
+class YapeApi <<Adaptee>> {
+  +transferir(celular: String, centimos: int): String
+}
+class PlinApi <<Adaptee>> {
+  +cobrar(numero: String, soles: BigDecimal): int
+}
+PagoService --> RegistroPasarelas
+RegistroPasarelas o--> "*" PasarelaPago
+PasarelaPago <|.. PayPalAdapter
+PasarelaPago <|.. YapeAdapter
+PasarelaPago <|.. PlinAdapter
+PayPalAdapter --> PayPalApi
+YapeAdapter --> YapeApi
+PlinAdapter --> PlinApi
+@enduml

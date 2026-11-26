@@ -1,0 +1,53 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+hide empty members
+title Command y Memento: acciones del pedido y deshacer (RF7 y RF8)
+interface ComandoPedido <<Command>> {
+  +ejecutar()
+  +deshacer()
+  +getDescripcion(): String
+}
+abstract class ComandoBase {
+  #pedido: Pedido
+  #respaldo: PedidoMemento
+  +deshacer()
+}
+class CrearPedidoComando
+class ProcesarPedidoComando
+class AplicarDescuentoComando {
+  -porcentaje: BigDecimal
+}
+class CancelarPedidoComando
+class HistorialComandos <<Invoker>> {
+  -historial: Deque<ComandoPedido>
+  +ejecutar(c: ComandoPedido)
+  +deshacerUltimo()
+  +listar(): List<ComandoPedido>
+}
+class Pedido <<Originator>> {
+  -estado: EstadoPedido
+  -lineas: List<LineaPedido>
+  -descuento: BigDecimal
+  +guardar(): PedidoMemento
+  +restaurar(m: PedidoMemento)
+}
+class PedidoMemento <<Memento>> {
+  -estado: EstadoPedido
+  -lineas: List<LineaPedido>
+  -descuento: BigDecimal
+  -fecha: LocalDateTime
+}
+ComandoPedido <|.. ComandoBase
+ComandoBase <|-- CrearPedidoComando
+ComandoBase <|-- ProcesarPedidoComando
+ComandoBase <|-- AplicarDescuentoComando
+ComandoBase <|-- CancelarPedidoComando
+HistorialComandos o--> "*" ComandoPedido
+ComandoBase --> Pedido : receptor
+ComandoBase --> PedidoMemento : lo guarda antes de ejecutar
+Pedido ..> PedidoMemento : crea y restaura
+@enduml

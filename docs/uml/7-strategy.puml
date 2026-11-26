@@ -1,0 +1,34 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+hide empty members
+title Strategy: políticas de precios (RF9 y RF10)
+interface EstrategiaPrecio <<Strategy>> {
+  +calcular(precioBase: BigDecimal, cantidad: int): BigDecimal
+  +getNombre(): String
+}
+class PrecioEstandar
+class PrecioConDescuento {
+  -porcentaje: BigDecimal
+}
+class PrecioDinamico {
+  -temporadaAlta: boolean
+  -factorDemanda: BigDecimal
+}
+class CalculadoraPrecio <<Context>> {
+  -estrategia: EstrategiaPrecio
+  +setEstrategia(e: EstrategiaPrecio)
+  +precioDe(p: Producto, cantidad: int): BigDecimal
+}
+class ConfiguracionController {
+  +cambiarEstrategia(nombre: String)
+}
+EstrategiaPrecio <|.. PrecioEstandar
+EstrategiaPrecio <|.. PrecioConDescuento
+EstrategiaPrecio <|.. PrecioDinamico
+CalculadoraPrecio o--> EstrategiaPrecio
+ConfiguracionController --> CalculadoraPrecio : el administrador elige
+@enduml

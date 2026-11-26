@@ -1,0 +1,30 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+hide empty members
+title Paquetes del sistema
+package "controlador" as C
+package "servicio" as S
+package "modelo" as M
+package "repositorio" as R
+package "patrones" {
+  package "pago (Adapter)" as PA
+  package "reporte (Proxy)" as PR
+  package "inventario (Observer)" as PO
+  package "pedido (Command, Memento, State)" as PC
+  package "precio (Strategy)" as PS
+  package "catalogo (Iterator)" as PI
+}
+C ..> S
+S ..> M
+S ..> R
+S ..> PA
+S ..> PR
+S ..> PO
+S ..> PC
+S ..> PS
+S ..> PI
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+hide empty members
+title State: el pedido cambia de comportamiento según su estado
+class Pedido <<Context>> {
+  -estado: EstadoPedido
+  +procesar()
+  +cancelar()
+  +aplicarDescuento(porcentaje: BigDecimal)
+  ~cambiarEstado(e: EstadoPedido)
+}
+interface EstadoPedido <<State>> {
+  +procesar(p: Pedido)
+  +cancelar(p: Pedido)
+  +aplicarDescuento(p: Pedido, porcentaje: BigDecimal)
+  +getNombre(): String
+}
+class EstadoCreado
+class EstadoProcesado
+class EstadoCancelado
+Pedido o--> EstadoPedido
+EstadoPedido <|.. EstadoCreado
+EstadoPedido <|.. EstadoProcesado
+EstadoPedido <|.. EstadoCancelado
+note bottom of EstadoPedido
+  Creado: se puede procesar, cancelar y dar descuento
+  Procesado: solo se puede cancelar
+  Cancelado: no permite cambios
+end note
+@enduml

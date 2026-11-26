@@ -1,0 +1,43 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+hide empty members
+title Iterator: catálogo con paginación y filtros (RF11 y RF12)
+interface "Iterable<Producto>" as Iterable
+interface "Iterator<Producto>" as Iterador {
+  +hasNext(): boolean
+  +next(): Producto
+}
+class Catalogo <<Aggregate>> {
+  -productos: List<Producto>
+  +iterator(): Iterator<Producto>
+  +iterador(filtro: FiltroCatalogo): Iterator<Producto>
+  +pagina(numero: int, tamano: int, filtro: FiltroCatalogo): PaginaCatalogo
+}
+class IteradorFiltrado <<ConcreteIterator>> {
+  -posicion: int
+  -filtro: FiltroCatalogo
+  +hasNext(): boolean
+  +next(): Producto
+}
+class FiltroCatalogo {
+  -texto: String
+  -categoria: String
+  +cumple(p: Producto): boolean
+}
+class PaginaCatalogo {
+  -productos: List<Producto>
+  -numero: int
+  -totalPaginas: int
+}
+class CatalogoController
+Iterable <|.. Catalogo
+Iterador <|.. IteradorFiltrado
+Catalogo ..> IteradorFiltrado : crea
+IteradorFiltrado --> FiltroCatalogo
+Catalogo ..> PaginaCatalogo : la arma con el iterador
+CatalogoController --> Catalogo
+@enduml
