@@ -7,7 +7,7 @@ skinparam defaultFontSize 13
 hide empty members
 title Strategy: políticas de precios (RF9 y RF10)
 interface EstrategiaPrecio <<Strategy>> {
-  +calcular(precioBase: BigDecimal, cantidad: int): BigDecimal
+  +calcular(producto: Producto, cantidad: int): BigDecimal
   +getNombre(): String
 }
 class PrecioEstandar

@@ -11,7 +11,7 @@ interface PasarelaPago <<Target>> {
   +getNombre(): String
 }
 class PagoService <<Client>> {
-  +cobrar(pedido: Pedido, pasarela: String, cuenta: String): ResultadoPago
+  +cobrar(numeroPedido: int, pasarela: String, cuenta: String): ResultadoPago
 }
 class RegistroPasarelas {
   -habilitadas: Map<String, Boolean>
