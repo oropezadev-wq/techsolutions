@@ -188,4 +188,37 @@ class PatronesComportamientoTest {
         assertFalse(ultima.haySiguiente());
         assertEquals(3, catalogo.pagina(9, 2, FiltroCatalogo.ninguno()).getNumero());
     }
+
+    // Casos de error
+
+    @Test
+    void unObservadorQuitadoYaNoRecibeAlertas() {
+        BandejaNotificaciones bandeja = new BandejaNotificaciones();
+        AlertaCompras compras = new AlertaCompras(bandeja);
+        Producto teclado = producto("ACC-2", "Accesorios", "80", 6, 5);
+        teclado.agregarObservador(compras);
+        teclado.quitarObservador(compras);
+        teclado.descontarStock(3);
+        assertTrue(bandeja.deRol(Rol.COMPRAS).isEmpty());
+    }
+
+    @Test
+    void noSePuedeDeshacerSiElPedidoNoTieneAcciones() {
+        HistorialComandos historial = new HistorialComandos();
+        assertThrows(IllegalStateException.class, () -> historial.deshacerUltimo(1));
+    }
+
+    @Test
+    void unDescuentoFueraDeRangoSeRechaza() {
+        assertThrows(IllegalArgumentException.class, () -> new PrecioConDescuento(new BigDecimal("-5")));
+        assertThrows(IllegalArgumentException.class, () -> new PrecioConDescuento(new BigDecimal("95")));
+    }
+
+    @Test
+    void elIteradorAvisaCuandoYaNoHayProductos() {
+        Catalogo catalogo = new Catalogo(List.of(producto("RED-1", "Redes", "10", 1, 0)));
+        Iterator<Producto> it = catalogo.iterador(FiltroCatalogo.ninguno());
+        it.next();
+        assertThrows(java.util.NoSuchElementException.class, it::next);
+    }
 }
