@@ -24,7 +24,7 @@ Los diagramas están en `docs/uml`.
 ## Cómo ejecutarlo
 
 ```bash
-git clone <url-del-repositorio>
+git clone https://github.com/oropezadev-wq/techsolutions.git
 cd techsolutions
 ./mvnw spring-boot:run        # en Windows: mvnw.cmd spring-boot:run
 ```
@@ -44,3 +44,7 @@ Abrir http://localhost:8080. Usuarios de prueba (contraseña `123`): `admin`, `g
 - Prototipo interactivo en Figma
 - Pruebas de usabilidad y mejoras
 - Documentación completa de la sustentación
+
+## Licencia
+
+MIT. Ver `LICENSE`.
