@@ -9,8 +9,9 @@
             <h1 class="h3 mb-0">Catálogo de productos</h1>
             <span class="ayuda">Precios con: <strong th:text="${estrategia.descripcion}">Precio estándar</strong></span>
         </div>
-        <a class="btn btn-dark" th:href="@{/pedidos/nuevo}">Nuevo pedido</a>
+        <a class="btn btn-dark" th:href="@{/pedidos/nuevo}" th:if="${usuarioActual.rol.puedeEntrar('ventas')}">Nuevo pedido</a>
     </div>
+    <div th:replace="~{fragmentos/layout :: mensajes}"></div>
 
     <form class="row g-2 mb-3" th:action="@{/catalogo}" method="get">
         <div class="col-md-6">

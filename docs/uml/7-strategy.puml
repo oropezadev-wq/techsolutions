@@ -23,12 +23,14 @@ class CalculadoraPrecio <<Context>> {
   +setEstrategia(e: EstrategiaPrecio)
   +precioDe(p: Producto, cantidad: int): BigDecimal
 }
-class ConfiguracionController {
-  +cambiarEstrategia(nombre: String)
+class PrecioController {
+  +guardar(tipo: TipoEstrategia)
 }
 EstrategiaPrecio <|.. PrecioEstandar
 EstrategiaPrecio <|.. PrecioConDescuento
 EstrategiaPrecio <|.. PrecioDinamico
 CalculadoraPrecio o--> EstrategiaPrecio
-ConfiguracionController --> CalculadoraPrecio : el administrador elige
+class PrecioService
+PrecioController --> PrecioService : el administrador elige
+PrecioService --> CalculadoraPrecio
 @enduml

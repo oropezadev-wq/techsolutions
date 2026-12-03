@@ -78,6 +78,7 @@ public class Pedido {
         }
     }
 
+    // GRASP Creador: el pedido tiene todos los datos de su estado, por eso él crea su memento
     public PedidoMemento guardar() {
         return new PedidoMemento(estado, lineas, descuento, pago);
     }
@@ -96,6 +97,7 @@ public class Pedido {
         }
     }
 
+    // GRASP Experto en información: el pedido conoce sus líneas, por eso calcula su propio total
     public BigDecimal getSubtotal() {
         BigDecimal suma = BigDecimal.ZERO;
         for (LineaPedido linea : lineas) {

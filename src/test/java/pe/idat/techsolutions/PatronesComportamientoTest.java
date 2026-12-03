@@ -128,6 +128,20 @@ class PatronesComportamientoTest {
     }
 
     @Test
+    void cadaEstadoDiceQueAccionesMuestraLaPantalla() {
+        Producto teclado = producto("T1", "Accesorios", "100", 10, 2);
+        Pedido pedido = pedido(teclado, 1);
+        assertTrue(pedido.getEstado().permiteProcesar());
+        assertFalse(pedido.getEstado().permiteCobrar(pedido));
+        pedido.procesar();
+        assertFalse(pedido.getEstado().permiteDescuento());
+        assertTrue(pedido.getEstado().permiteCobrar(pedido));
+        pedido.registrarPago("Yape - op. 1");
+        assertFalse(pedido.getEstado().permiteCobrar(pedido));
+        assertFalse(pedido.getEstado().permiteCancelar(pedido));
+    }
+
+    @Test
     void cancelarUnPedidoProcesadoDevuelveElStock() {
         Producto disco = producto("ACC-1", "Accesorios", "300", 4, 1);
         Pedido pedido = pedido(disco, 3);

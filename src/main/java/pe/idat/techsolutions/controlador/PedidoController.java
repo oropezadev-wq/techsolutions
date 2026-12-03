@@ -12,7 +12,8 @@ import pe.idat.techsolutions.modelo.Pedido;
 import pe.idat.techsolutions.modelo.Usuario;
 import pe.idat.techsolutions.pago.ResultadoPago;
 import pe.idat.techsolutions.pedido.ComandoBase;
-import pe.idat.techsolutions.servicio.ConfiguracionService;
+import pe.idat.techsolutions.servicio.PasarelaService;
+import pe.idat.techsolutions.servicio.PrecioService;
 import pe.idat.techsolutions.servicio.PagoService;
 import pe.idat.techsolutions.servicio.PedidoService;
 import pe.idat.techsolutions.servicio.ProductoService;
@@ -22,19 +23,22 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+// GRASP Controlador: recibe los eventos de las pantallas de pedidos y los delega en los servicios
 @Controller
 public class PedidoController {
     private final PedidoService pedidos;
     private final ProductoService productos;
     private final PagoService pagos;
-    private final ConfiguracionService configuracion;
+    private final PasarelaService pasarelas;
+    private final PrecioService precios;
 
     public PedidoController(PedidoService pedidos, ProductoService productos, PagoService pagos,
-                            ConfiguracionService configuracion) {
+                            PasarelaService pasarelas, PrecioService precios) {
         this.pedidos = pedidos;
         this.productos = productos;
         this.pagos = pagos;
-        this.configuracion = configuracion;
+        this.pasarelas = pasarelas;
+        this.precios = precios;
     }
 
     @GetMapping("/pedidos")
@@ -46,7 +50,7 @@ public class PedidoController {
     @GetMapping("/pedidos/nuevo")
     public String nuevo(Model modelo) {
         modelo.addAttribute("productos", productos.catalogo());
-        modelo.addAttribute("estrategia", configuracion.estrategiaActual());
+        modelo.addAttribute("estrategia", precios.estrategiaActual());
         return "pedidos/nuevo";
     }
 
@@ -82,7 +86,7 @@ public class PedidoController {
             return "redirect:/pedidos";
         }
         modelo.addAttribute("historial", pedidos.historialDe(numero));
-        modelo.addAttribute("pasarelas", configuracion.pasarelasHabilitadas());
+        modelo.addAttribute("pasarelas", pasarelas.habilitadas());
         return "pedidos/detalle";
     }
 

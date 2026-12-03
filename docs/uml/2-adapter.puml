@@ -31,12 +31,18 @@ class YapeApi <<Adaptee>> {
 class PlinApi <<Adaptee>> {
   +cobrar(numero: String, soles: BigDecimal): int
 }
+class PagoEfectivoAdapter <<Adapter>>
+class PagoEfectivoApi <<Adaptee>> {
+  +generarCip(monto: double, correo: String): Integer
+}
 PagoService --> RegistroPasarelas
 RegistroPasarelas o--> "*" PasarelaPago
 PasarelaPago <|.. PayPalAdapter
 PasarelaPago <|.. YapeAdapter
 PasarelaPago <|.. PlinAdapter
+PasarelaPago <|.. PagoEfectivoAdapter
 PayPalAdapter --> PayPalApi
 YapeAdapter --> YapeApi
 PlinAdapter --> PlinApi
+PagoEfectivoAdapter --> PagoEfectivoApi
 @enduml

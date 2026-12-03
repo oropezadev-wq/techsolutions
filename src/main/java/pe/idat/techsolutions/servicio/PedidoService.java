@@ -40,6 +40,7 @@ public class PedidoService {
     }
 
     public Pedido crear(String cliente, Map<String, Integer> cantidades, String usuario, LocalDateTime fecha) {
+        // GRASP Creador: el servicio tiene los datos para crear cada línea (producto, cantidad y precio)
         List<LineaPedido> lineas = new ArrayList<>();
         for (Map.Entry<String, Integer> item : cantidades.entrySet()) {
             if (item.getValue() == null || item.getValue() <= 0) {
