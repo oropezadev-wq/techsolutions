@@ -6,6 +6,7 @@ import pe.idat.techsolutions.modelo.Pedido;
 import pe.idat.techsolutions.modelo.Producto;
 import pe.idat.techsolutions.modelo.Rol;
 import pe.idat.techsolutions.modelo.Usuario;
+import pe.idat.techsolutions.pago.PagoEfectivoAdapter;
 import pe.idat.techsolutions.pago.PasarelaPago;
 import pe.idat.techsolutions.pago.PayPalAdapter;
 import pe.idat.techsolutions.pago.PlinAdapter;
@@ -73,6 +74,14 @@ class PatronesEstructuralesTest {
         };
         RegistroPasarelas registro = new RegistroPasarelas(List.of(new YapeAdapter(), tarjeta));
         assertEquals("TJ-1", registro.obtener("Tarjeta").pagar(BigDecimal.ONE, "4111").getCodigoOperacion());
+    }
+
+    @Test
+    void pagoEfectivoSeUsaIgualQueLasOtrasPasarelas() {
+        RegistroPasarelas registro = new RegistroPasarelas(List.of(new YapeAdapter(), new PagoEfectivoAdapter()));
+        PasarelaPago pasarela = registro.obtener("PagoEfectivo");
+        assertTrue(pasarela.pagar(new BigDecimal("80.50"), "cliente@empresa.pe").getCodigoOperacion().startsWith("CIP "));
+        assertFalse(pasarela.pagar(new BigDecimal("80.50"), "sin-correo").isAprobado());
     }
 
     // Proxy
