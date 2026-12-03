@@ -39,6 +39,26 @@ public class EstadoProcesado implements EstadoPedido {
     }
 
     @Override
+    public boolean permiteProcesar() {
+        return false;
+    }
+
+    @Override
+    public boolean permiteDescuento() {
+        return false;
+    }
+
+    @Override
+    public boolean permiteCancelar(Pedido pedido) {
+        return !pedido.isPagado();
+    }
+
+    @Override
+    public boolean permiteCobrar(Pedido pedido) {
+        return !pedido.isPagado();
+    }
+
+    @Override
     public String getNombre() {
         return "Procesado";
     }

@@ -18,7 +18,7 @@ public class PagoService {
 
     public ResultadoPago cobrar(int numeroPedido, String nombrePasarela, String cuenta) {
         Pedido pedido = pedidos.buscar(numeroPedido);
-        if (!pedido.getEstado().descuentaStock() || pedido.isPagado()) {
+        if (!pedido.getEstado().permiteCobrar(pedido)) {
             throw new IllegalStateException("Solo se cobra un pedido procesado y pendiente de pago");
         }
         PasarelaPago pasarela = pasarelas.obtener(nombrePasarela);

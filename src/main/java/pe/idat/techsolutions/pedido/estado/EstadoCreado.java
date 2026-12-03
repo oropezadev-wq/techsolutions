@@ -36,6 +36,26 @@ public class EstadoCreado implements EstadoPedido {
     }
 
     @Override
+    public boolean permiteProcesar() {
+        return true;
+    }
+
+    @Override
+    public boolean permiteDescuento() {
+        return true;
+    }
+
+    @Override
+    public boolean permiteCancelar(Pedido pedido) {
+        return true;
+    }
+
+    @Override
+    public boolean permiteCobrar(Pedido pedido) {
+        return false;
+    }
+
+    @Override
     public String getNombre() {
         return "Creado";
     }

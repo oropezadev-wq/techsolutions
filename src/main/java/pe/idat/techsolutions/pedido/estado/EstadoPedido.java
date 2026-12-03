@@ -16,5 +16,14 @@ public interface EstadoPedido {
 
     boolean descuentaStock();
 
+    // La pantalla pregunta al estado qué botones mostrar, en lugar de comparar su nombre
+    boolean permiteProcesar();
+
+    boolean permiteDescuento();
+
+    boolean permiteCancelar(Pedido pedido);
+
+    boolean permiteCobrar(Pedido pedido);
+
     String getNombre();
 }
