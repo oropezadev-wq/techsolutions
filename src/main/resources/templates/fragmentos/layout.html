@@ -17,13 +17,15 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'catalogo'} ? 'active'" th:href="@{/catalogo}">Catálogo</a></li>
-                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'nuevo'} ? 'active'" th:href="@{/pedidos/nuevo}">Nuevo pedido</a></li>
-                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'pedidos'} ? 'active'" th:href="@{/pedidos}">Pedidos</a></li>
-                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'productos'} ? 'active'" th:href="@{/productos}">Stock</a></li>
-                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'reportes'} ? 'active'" th:href="@{/reportes}">Reportes</a></li>
-                <li class="nav-item"><a class="nav-link" th:classappend="${activo == 'configuracion'} ? 'active'" th:href="@{/configuracion}">Configuración</a></li>
+            <!-- Cada perfil ve solo las opciones que su rol permite (Rol.puedeEntrar) -->
+            <ul class="navbar-nav me-auto" th:with="rol=${usuarioActual?.rol}">
+                <li class="nav-item" th:if="${rol?.puedeEntrar('catalogo')}"><a class="nav-link" th:classappend="${activo == 'catalogo'} ? 'active'" th:href="@{/catalogo}">Catálogo</a></li>
+                <li class="nav-item" th:if="${rol?.puedeEntrar('ventas')}"><a class="nav-link" th:classappend="${activo == 'nuevo'} ? 'active'" th:href="@{/pedidos/nuevo}">Nuevo pedido</a></li>
+                <li class="nav-item" th:if="${rol?.puedeEntrar('pedidos')}"><a class="nav-link" th:classappend="${activo == 'pedidos'} ? 'active'" th:href="@{/pedidos}">Pedidos</a></li>
+                <li class="nav-item" th:if="${rol?.puedeEntrar('productos')}"><a class="nav-link" th:classappend="${activo == 'productos'} ? 'active'" th:href="@{/productos}">Stock</a></li>
+                <li class="nav-item" th:if="${rol?.puedeEntrar('reportes')}"><a class="nav-link" th:classappend="${activo == 'reportes'} ? 'active'" th:href="@{/reportes}">Reportes</a></li>
+                <li class="nav-item" th:if="${rol?.puedeEntrar('pasarelas')}"><a class="nav-link" th:classappend="${activo == 'pasarelas'} ? 'active'" th:href="@{/configuracion/pasarelas}">Pasarelas de pago</a></li>
+                <li class="nav-item" th:if="${rol?.puedeEntrar('precios')}"><a class="nav-link" th:classappend="${activo == 'precios'} ? 'active'" th:href="@{/configuracion/precios}">Estrategia de precios</a></li>
             </ul>
             <div class="d-flex align-items-center gap-3" th:if="${usuarioActual != null}">
                 <a class="nav-link text-light" th:href="@{/notificaciones}">
@@ -44,6 +46,10 @@
 <div th:fragment="mensajes">
     <div class="alert alert-success alert-dismissible" role="alert" th:if="${mensaje}">
         <span th:text="${mensaje}">Listo</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+    <div class="alert alert-warning alert-dismissible" role="alert" th:if="${param.sinAcceso != null}">
+        <span>Su perfil no tiene acceso a esa opción.</span>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
     </div>
     <div class="alert alert-danger alert-dismissible" role="alert" th:if="${error}">

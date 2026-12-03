@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Estrategia de precios')}"></head>
+<body>
+<nav th:replace="~{fragmentos/layout :: navbar('precios')}"></nav>
+<main class="container">
+    <h1 class="h3">Estrategia de precios</h1>
+    <div th:replace="~{fragmentos/layout :: mensajes}"></div>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <form class="tarjeta" th:action="@{/configuracion/precios}" method="post">
+                <p class="ayuda">Vigente: <strong th:text="${estrategia.descripcion}">Precio estándar</strong></p>
+                <div class="form-check" th:each="t : ${tipos}">
+                    <input class="form-check-input" type="radio" name="tipo" th:value="${t}" th:id="'t-' + ${t}"
+                           th:checked="${t.name() == estrategia.nombre}">
+                    <label class="form-check-label" th:for="'t-' + ${t}" th:text="${t.descripcion}">Estándar</label>
+                </div>
+                <div class="row g-2 mt-2">
+                    <div class="col-6">
+                        <label class="form-label" for="porcentaje">Descuento</label>
+                        <select class="form-select" id="porcentaje" name="porcentaje">
+                            <option th:each="d : ${ {5, 10, 15, 20, 25, 30} }" th:value="${d}" th:text="${d} + ' %'" th:selected="${d == 10}">10 %</option>
+                        </select>
+                    </div>
+                    <div class="col-6 d-flex align-items-end">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="temporadaAlta" name="temporadaAlta" value="true">
+                            <label class="form-check-label" for="temporadaAlta">Temporada alta</label>
+                        </div>
+                    </div>
+                </div>
+                <p class="ayuda mt-2">El descuento se usa con la estrategia de descuento y la temporada con la de precio dinámico.</p>
+                <button class="btn btn-dark" type="submit">Guardar estrategia</button>
+            </form>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragmentos/layout :: footer}"></footer>
+<th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+</body>
+</html>
