@@ -1,6 +1,6 @@
 # TechSolutions: ventas, inventario y reportes
 
-Aplicación web para pymes que gestiona pedidos, pagos, stock y reportes financieros. Es el proyecto de la evaluación final de Patrones de Diseño de Software (IDAT). **Estado: avance preliminar.**
+Aplicación web para pymes que gestiona pedidos, pagos, stock y reportes financieros. Es el proyecto de la evaluación final de Patrones de Diseño de Software (IDAT).
 
 ## Patrones aplicados
 
@@ -37,13 +37,7 @@ Abrir http://localhost:8080. Usuarios de prueba (contraseña `123`): `admin`, `g
 ./mvnw test
 ```
 
-18 pruebas unitarias: una o más por cada patrón y una que comprueba que la aplicación arranca.
-
-## Pendiente para la entrega final
-
-- Prototipo interactivo en Figma
-- Pruebas de usabilidad y mejoras
-- Documentación completa de la sustentación
+22 pruebas unitarias: varias por cada patrón (incluidos casos de error) y una que comprueba que la aplicación arranca.
 
 ## Licencia
 
