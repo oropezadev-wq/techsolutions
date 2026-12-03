@@ -17,6 +17,10 @@ interface EstadoPedido <<State>> {
   +procesar(p: Pedido)
   +cancelar(p: Pedido)
   +aplicarDescuento(p: Pedido, porcentaje: BigDecimal)
+  +permiteProcesar(): boolean
+  +permiteDescuento(): boolean
+  +permiteCancelar(p: Pedido): boolean
+  +permiteCobrar(p: Pedido): boolean
   +getNombre(): String
 }
 class EstadoCreado
@@ -28,7 +32,7 @@ EstadoPedido <|.. EstadoProcesado
 EstadoPedido <|.. EstadoCancelado
 note bottom of EstadoPedido
   Creado: se puede procesar, cancelar y dar descuento
-  Procesado: solo se puede cancelar
+  Procesado: se cobra; se cancela si aún no está pagado
   Cancelado: no permite cambios
 end note
 @enduml

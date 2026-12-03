@@ -10,6 +10,7 @@ import java.util.List;
 public class BandejaNotificaciones {
     private final List<Notificacion> notificaciones = new ArrayList<>();
 
+    // GRASP Creador: la bandeja guarda las notificaciones, por eso es quien las crea
     public synchronized void agregar(Rol rol, String mensaje) {
         notificaciones.add(0, new Notificacion(rol, mensaje));
     }
