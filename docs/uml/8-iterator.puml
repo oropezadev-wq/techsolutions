@@ -34,10 +34,15 @@ class PaginaCatalogo {
   -totalPaginas: int
 }
 class CatalogoController
+class ProductoService {
+  +catalogo(): Catalogo
+}
 Iterable <|.. Catalogo
 Iterador <|.. IteradorFiltrado
 Catalogo ..> IteradorFiltrado : crea
 IteradorFiltrado --> FiltroCatalogo
 Catalogo ..> PaginaCatalogo : la arma con el iterador
-CatalogoController --> Catalogo
+CatalogoController --> ProductoService
+ProductoService ..> Catalogo : lo entrega
+CatalogoController ..> Catalogo : pide la página
 @enduml
