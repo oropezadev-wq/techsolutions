@@ -42,13 +42,18 @@ public class EstadoCancelado implements EstadoPedido {
     }
 
     @Override
-    public boolean permiteCancelar(Pedido pedido) {
+    public boolean permiteCancelar() {
         return false;
     }
 
     @Override
-    public boolean permiteCobrar(Pedido pedido) {
+    public boolean permiteCobrar() {
         return false;
+    }
+
+    @Override
+    public boolean permiteDeshacer() {
+        return true;
     }
 
     @Override

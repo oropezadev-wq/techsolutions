@@ -11,7 +11,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import pe.idat.techsolutions.modelo.Pedido;
 import pe.idat.techsolutions.modelo.Usuario;
 import pe.idat.techsolutions.pago.ResultadoPago;
-import pe.idat.techsolutions.pedido.ComandoBase;
+import pe.idat.techsolutions.pedido.ComandoPedido;
 import pe.idat.techsolutions.servicio.PasarelaService;
 import pe.idat.techsolutions.servicio.PrecioService;
 import pe.idat.techsolutions.servicio.PagoService;
@@ -86,6 +86,7 @@ public class PedidoController {
             return "redirect:/pedidos";
         }
         modelo.addAttribute("historial", pedidos.historialDe(numero));
+        modelo.addAttribute("puedeDeshacer", pedidos.puedeDeshacer(numero));
         modelo.addAttribute("pasarelas", pasarelas.habilitadas());
         return "pedidos/detalle";
     }
@@ -112,11 +113,8 @@ public class PedidoController {
     @PostMapping("/pedidos/{numero}/deshacer")
     public String deshacer(@PathVariable int numero, RedirectAttributes redireccion) {
         try {
-            ComandoBase deshecho = pedidos.deshacer(numero);
+            ComandoPedido deshecho = pedidos.deshacer(numero);
             redireccion.addFlashAttribute("mensaje", "Se deshizo: " + deshecho.getDescripcion());
-            if (deshecho.getDescripcion().startsWith("Crear")) {
-                return "redirect:/pedidos";
-            }
         } catch (IllegalArgumentException | IllegalStateException e) {
             redireccion.addFlashAttribute("error", e.getMessage());
         }

@@ -22,10 +22,6 @@ public class PedidoRepositorio {
         pedidos.put(pedido.getNumero(), pedido);
     }
 
-    public synchronized void eliminar(int numero) {
-        pedidos.remove(numero);
-    }
-
     public synchronized Optional<Pedido> buscar(int numero) {
         return Optional.ofNullable(pedidos.get(numero));
     }

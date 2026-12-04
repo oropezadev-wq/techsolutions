@@ -20,7 +20,7 @@
                     <div class="col-6">
                         <label class="form-label" for="porcentaje">Descuento</label>
                         <select class="form-select" id="porcentaje" name="porcentaje">
-                            <option th:each="d : ${ {5, 10, 15, 20, 25, 30} }" th:value="${d}" th:text="${d} + ' %'" th:selected="${d == 10}">10 %</option>
+                            <option th:each="d : ${descuentosPermitidos}" th:value="${d}" th:text="${d} + ' %'" th:selected="${d == 10}">10 %</option>
                         </select>
                     </div>
                     <div class="col-6 d-flex align-items-end">

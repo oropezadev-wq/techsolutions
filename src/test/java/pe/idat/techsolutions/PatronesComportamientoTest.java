@@ -13,12 +13,14 @@ import pe.idat.techsolutions.modelo.Producto;
 import pe.idat.techsolutions.modelo.Rol;
 import pe.idat.techsolutions.pedido.AplicarDescuentoComando;
 import pe.idat.techsolutions.pedido.CancelarPedidoComando;
+import pe.idat.techsolutions.pedido.CrearPedidoComando;
 import pe.idat.techsolutions.pedido.HistorialComandos;
 import pe.idat.techsolutions.pedido.ProcesarPedidoComando;
 import pe.idat.techsolutions.precio.CalculadoraPrecio;
 import pe.idat.techsolutions.precio.PrecioConDescuento;
 import pe.idat.techsolutions.precio.PrecioDinamico;
 import pe.idat.techsolutions.precio.PrecioEstandar;
+import pe.idat.techsolutions.repositorio.PedidoRepositorio;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -132,13 +134,29 @@ class PatronesComportamientoTest {
         Producto teclado = producto("T1", "Accesorios", "100", 10, 2);
         Pedido pedido = pedido(teclado, 1);
         assertTrue(pedido.getEstado().permiteProcesar());
-        assertFalse(pedido.getEstado().permiteCobrar(pedido));
+        assertFalse(pedido.getEstado().permiteCobrar());
         pedido.procesar();
         assertFalse(pedido.getEstado().permiteDescuento());
-        assertTrue(pedido.getEstado().permiteCobrar(pedido));
+        assertTrue(pedido.getEstado().permiteCobrar());
         pedido.registrarPago("Yape - op. 1");
-        assertFalse(pedido.getEstado().permiteCobrar(pedido));
-        assertFalse(pedido.getEstado().permiteCancelar(pedido));
+        assertEquals("Pagado", pedido.getEstado().getNombre());
+        assertFalse(pedido.getEstado().permiteCobrar());
+        assertFalse(pedido.getEstado().permiteCancelar());
+        assertFalse(pedido.getEstado().permiteDeshacer());
+    }
+
+    @Test
+    void unPedidoCobradoNoSeCancelaNiSeRevierte() {
+        Producto mouse = producto("ACC-1", "Accesorios", "50", 10, 2);
+        Pedido pedido = pedido(mouse, 2);
+        HistorialComandos historial = new HistorialComandos();
+        historial.ejecutar(new ProcesarPedidoComando(pedido, "vendedor"));
+        pedido.registrarPago("Yape - op. 1");
+
+        assertThrows(IllegalStateException.class, pedido::cancelar);
+        assertFalse(pedido.getEstado().permiteDeshacer());
+        assertEquals(8, mouse.getStock());
+        assertTrue(pedido.isPagado());
     }
 
     @Test
@@ -214,6 +232,41 @@ class PatronesComportamientoTest {
         teclado.quitarObservador(compras);
         teclado.descontarStock(3);
         assertTrue(bandeja.deRol(Rol.COMPRAS).isEmpty());
+    }
+
+    @Test
+    void registrarUnPedidoNoSeDeshaceYElPedidoNoSeBorra() {
+        PedidoRepositorio repositorio = new PedidoRepositorio();
+        Pedido pedido = pedido(producto("CMP-1", "Cómputo", "1000", 5, 1), 1);
+        HistorialComandos historial = new HistorialComandos();
+        historial.ejecutar(new CrearPedidoComando(pedido, "vendedor", repositorio));
+
+        assertFalse(historial.hayAccionParaDeshacer(1));
+        assertThrows(IllegalStateException.class, () -> historial.deshacerUltimo(1));
+        assertTrue(repositorio.buscar(1).isPresent());
+    }
+
+    @Test
+    void elPedidoSoloAceptaDescuentosDeLaLista() {
+        Pedido pedido = pedido(producto("CMP-1", "Cómputo", "1000", 5, 1), 1);
+        assertThrows(IllegalArgumentException.class, () -> pedido.aplicarDescuento(new BigDecimal("40")));
+        assertThrows(IllegalArgumentException.class, () -> pedido.aplicarDescuento(new BigDecimal("12")));
+        pedido.aplicarDescuento(new BigDecimal("30"));
+        assertEquals(0, new BigDecimal("700.00").compareTo(pedido.getTotal()));
+    }
+
+    @Test
+    void siFaltaStockAlDeshacerLaCancelacionElPedidoQuedaComoEstaba() {
+        Producto disco = producto("ACC-1", "Accesorios", "300", 3, 1);
+        Pedido pedido = pedido(disco, 3);
+        HistorialComandos historial = new HistorialComandos();
+        historial.ejecutar(new ProcesarPedidoComando(pedido, "vendedor"));
+        historial.ejecutar(new CancelarPedidoComando(pedido, "vendedor"));
+        disco.descontarStock(1);
+
+        assertThrows(IllegalArgumentException.class, () -> historial.deshacerUltimo(1));
+        assertEquals("Cancelado", pedido.getEstado().getNombre());
+        assertEquals(2, disco.getStock());
     }
 
     @Test

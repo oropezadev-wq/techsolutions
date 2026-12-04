@@ -13,7 +13,7 @@ public enum TipoEstrategia {
     DESCUENTO("Precio con descuento porcentual") {
         @Override
         public EstrategiaPrecio crear(BigDecimal porcentaje, boolean temporadaAlta) {
-            return new PrecioConDescuento(porcentaje == null ? BigDecimal.ZERO : porcentaje);
+            return new PrecioConDescuento(porcentaje);
         }
     },
     DINAMICO("Precio dinámico (temporada y demanda)") {

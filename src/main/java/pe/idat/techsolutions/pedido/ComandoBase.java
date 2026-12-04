@@ -30,8 +30,13 @@ public abstract class ComandoBase implements ComandoPedido {
     protected abstract void accion();
 
     @Override
+    public boolean sePuedeDeshacer() {
+        return true;
+    }
+
+    @Override
     public void deshacer() {
-        if (respaldo == null || deshecho) {
+        if (!sePuedeDeshacer() || respaldo == null || deshecho) {
             throw new IllegalStateException("Esta acción no se puede deshacer");
         }
         pedido.restaurar(respaldo);
@@ -43,14 +48,17 @@ public abstract class ComandoBase implements ComandoPedido {
         return pedido;
     }
 
+    @Override
     public String getUsuario() {
         return usuario;
     }
 
+    @Override
     public LocalDateTime getFecha() {
         return fecha;
     }
 
+    @Override
     public boolean isDeshecho() {
         return deshecho;
     }
