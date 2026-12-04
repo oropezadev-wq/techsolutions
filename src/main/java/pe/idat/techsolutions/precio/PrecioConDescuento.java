@@ -9,9 +9,7 @@ public class PrecioConDescuento implements EstrategiaPrecio {
     private final BigDecimal porcentaje;
 
     public PrecioConDescuento(BigDecimal porcentaje) {
-        if (porcentaje == null || porcentaje.signum() < 0 || porcentaje.compareTo(BigDecimal.valueOf(90)) > 0) {
-            throw new IllegalArgumentException("El descuento debe estar entre 0 % y 90 %");
-        }
+        DescuentosPermitidos.validar(porcentaje);
         this.porcentaje = porcentaje;
     }
 

@@ -6,7 +6,7 @@ import pe.idat.techsolutions.modelo.Pedido;
 import pe.idat.techsolutions.modelo.Producto;
 import pe.idat.techsolutions.pedido.AplicarDescuentoComando;
 import pe.idat.techsolutions.pedido.CancelarPedidoComando;
-import pe.idat.techsolutions.pedido.ComandoBase;
+import pe.idat.techsolutions.pedido.ComandoPedido;
 import pe.idat.techsolutions.pedido.CrearPedidoComando;
 import pe.idat.techsolutions.pedido.HistorialComandos;
 import pe.idat.techsolutions.pedido.ProcesarPedidoComando;
@@ -67,12 +67,19 @@ public class PedidoService {
         historial.ejecutar(new CancelarPedidoComando(buscar(numero), usuario));
     }
 
-    public ComandoBase deshacer(int numero) {
-        buscar(numero);
+    public ComandoPedido deshacer(int numero) {
+        if (!buscar(numero).getEstado().permiteDeshacer()) {
+            throw new IllegalStateException("Un pedido cobrado ya no se puede revertir");
+        }
         return historial.deshacerUltimo(numero);
     }
 
-    public List<ComandoBase> historialDe(int numero) {
+    // El botón Deshacer aparece solo si el estado lo permite y queda una acción que se pueda revertir
+    public boolean puedeDeshacer(int numero) {
+        return buscar(numero).getEstado().permiteDeshacer() && historial.hayAccionParaDeshacer(numero);
+    }
+
+    public List<ComandoPedido> historialDe(int numero) {
         return historial.dePedido(numero);
     }
 

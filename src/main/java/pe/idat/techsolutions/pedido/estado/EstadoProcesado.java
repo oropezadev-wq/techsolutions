@@ -18,19 +18,14 @@ public class EstadoProcesado implements EstadoPedido {
 
     @Override
     public void cancelar(Pedido pedido) {
-        if (pedido.isPagado()) {
-            throw new IllegalStateException("El pedido ya está pagado; use Deshacer si el cobro fue un error");
-        }
         pedido.reponerStock();
         pedido.cambiarEstado(new EstadoCancelado());
     }
 
     @Override
     public void registrarPago(Pedido pedido, String detallePago) {
-        if (pedido.isPagado()) {
-            throw new IllegalStateException("El pedido ya está pagado");
-        }
         pedido.setPago(detallePago);
+        pedido.cambiarEstado(new EstadoPagado());
     }
 
     @Override
@@ -49,13 +44,18 @@ public class EstadoProcesado implements EstadoPedido {
     }
 
     @Override
-    public boolean permiteCancelar(Pedido pedido) {
-        return !pedido.isPagado();
+    public boolean permiteCancelar() {
+        return true;
     }
 
     @Override
-    public boolean permiteCobrar(Pedido pedido) {
-        return !pedido.isPagado();
+    public boolean permiteCobrar() {
+        return true;
+    }
+
+    @Override
+    public boolean permiteDeshacer() {
+        return true;
     }
 
     @Override

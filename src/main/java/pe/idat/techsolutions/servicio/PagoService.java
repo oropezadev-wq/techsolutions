@@ -6,6 +6,7 @@ import pe.idat.techsolutions.pago.PasarelaPago;
 import pe.idat.techsolutions.pago.RegistroPasarelas;
 import pe.idat.techsolutions.pago.ResultadoPago;
 
+// GRASP Bajo acoplamiento: cobra con cualquier PasarelaPago sin saber cuál es
 @Service
 public class PagoService {
     private final RegistroPasarelas pasarelas;
@@ -18,7 +19,7 @@ public class PagoService {
 
     public ResultadoPago cobrar(int numeroPedido, String nombrePasarela, String cuenta) {
         Pedido pedido = pedidos.buscar(numeroPedido);
-        if (!pedido.getEstado().permiteCobrar(pedido)) {
+        if (!pedido.getEstado().permiteCobrar()) {
             throw new IllegalStateException("Solo se cobra un pedido procesado y pendiente de pago");
         }
         PasarelaPago pasarela = pasarelas.obtener(nombrePasarela);

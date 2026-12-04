@@ -11,28 +11,35 @@ class Pedido <<Context>> {
   +procesar()
   +cancelar()
   +aplicarDescuento(porcentaje: BigDecimal)
-  ~cambiarEstado(e: EstadoPedido)
+  +registrarPago(detalle: String)
+  +cambiarEstado(e: EstadoPedido)
 }
 interface EstadoPedido <<State>> {
   +procesar(p: Pedido)
   +cancelar(p: Pedido)
   +aplicarDescuento(p: Pedido, porcentaje: BigDecimal)
+  +registrarPago(p: Pedido, detalle: String)
+  +descuentaStock(): boolean
   +permiteProcesar(): boolean
   +permiteDescuento(): boolean
-  +permiteCancelar(p: Pedido): boolean
-  +permiteCobrar(p: Pedido): boolean
+  +permiteCancelar(): boolean
+  +permiteCobrar(): boolean
+  +permiteDeshacer(): boolean
   +getNombre(): String
 }
 class EstadoCreado
 class EstadoProcesado
+class EstadoPagado
 class EstadoCancelado
 Pedido o--> EstadoPedido
 EstadoPedido <|.. EstadoCreado
 EstadoPedido <|.. EstadoProcesado
+EstadoPedido <|.. EstadoPagado
 EstadoPedido <|.. EstadoCancelado
 note bottom of EstadoPedido
-  Creado: se puede procesar, cancelar y dar descuento
-  Procesado: se cobra; se cancela si aún no está pagado
-  Cancelado: no permite cambios
+  Creado: se procesa, se cancela o recibe descuento
+  Procesado: se cobra o se cancela
+  Pagado: estado final, no se cancela ni se revierte
+  Cancelado: no admite cambios; se puede deshacer
 end note
 @enduml

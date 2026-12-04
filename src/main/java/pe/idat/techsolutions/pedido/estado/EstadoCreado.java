@@ -1,6 +1,7 @@
 package pe.idat.techsolutions.pedido.estado;
 
 import pe.idat.techsolutions.modelo.Pedido;
+import pe.idat.techsolutions.precio.DescuentosPermitidos;
 
 import java.math.BigDecimal;
 
@@ -14,9 +15,7 @@ public class EstadoCreado implements EstadoPedido {
 
     @Override
     public void aplicarDescuento(Pedido pedido, BigDecimal porcentaje) {
-        if (porcentaje == null || porcentaje.signum() < 0 || porcentaje.compareTo(BigDecimal.valueOf(50)) > 0) {
-            throw new IllegalArgumentException("El descuento debe estar entre 0 % y 50 %");
-        }
+        DescuentosPermitidos.validar(porcentaje);
         pedido.setDescuento(porcentaje);
     }
 
@@ -46,13 +45,18 @@ public class EstadoCreado implements EstadoPedido {
     }
 
     @Override
-    public boolean permiteCancelar(Pedido pedido) {
+    public boolean permiteCancelar() {
         return true;
     }
 
     @Override
-    public boolean permiteCobrar(Pedido pedido) {
+    public boolean permiteCobrar() {
         return false;
+    }
+
+    @Override
+    public boolean permiteDeshacer() {
+        return true;
     }
 
     @Override

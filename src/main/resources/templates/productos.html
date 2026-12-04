@@ -14,8 +14,8 @@
                 <th>Código</th>
                 <th>Producto</th>
                 <th class="num">Stock</th>
-                <th>Stock mínimo</th>
-                <th>Reponer</th>
+                <th th:classappend="${usuarioActual.rol.puedeEntrar('inventario')} ? '' : 'num'">Stock mínimo</th>
+                <th th:if="${usuarioActual.rol.puedeEntrar('inventario')}">Reponer</th>
             </tr>
             </thead>
             <tbody>
@@ -26,14 +26,15 @@
                     <span class="badge text-bg-warning" th:if="${p.stockBajo}">Stock bajo</span>
                 </td>
                 <td class="num" th:text="${p.stock}">0</td>
-                <td>
+                <td th:unless="${usuarioActual.rol.puedeEntrar('inventario')}" class="num" th:text="${p.stockMinimo}">0</td>
+                <td th:if="${usuarioActual.rol.puedeEntrar('inventario')}">
                     <form class="d-flex gap-1" th:action="@{/productos/{c}/minimo(c=${p.codigo})}" method="post">
                         <label class="visually-hidden" th:for="'m-' + ${p.codigo}">Stock mínimo</label>
                         <input class="form-control form-control-sm" style="width: 80px" type="number" min="0" name="stockMinimo" th:id="'m-' + ${p.codigo}" th:value="${p.stockMinimo}">
                         <button class="btn btn-sm btn-outline-dark" type="submit">Guardar</button>
                     </form>
                 </td>
-                <td>
+                <td th:if="${usuarioActual.rol.puedeEntrar('inventario')}">
                     <form class="d-flex gap-1" th:action="@{/productos/{c}/reponer(c=${p.codigo})}" method="post">
                         <label class="visually-hidden" th:for="'r-' + ${p.codigo}">Cantidad a reponer</label>
                         <input class="form-control form-control-sm" style="width: 80px" type="number" min="1" name="cantidad" th:id="'r-' + ${p.codigo}" value="10">

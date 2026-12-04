@@ -8,6 +8,7 @@ import pe.idat.techsolutions.repositorio.ProductoRepositorio;
 
 import java.util.List;
 
+// GRASP Bajo acoplamiento: avisa a una lista de ObservadorStock sin conocer quién la forma
 @Service
 public class ProductoService {
     private final ProductoRepositorio repositorio;

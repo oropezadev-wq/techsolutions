@@ -56,11 +56,11 @@
                     <form th:if="${estado.permiteProcesar()}" th:action="@{/pedidos/{n}/procesar(n=${pedido.numero})}" method="post">
                         <button class="btn btn-dark" type="submit">Procesar</button>
                     </form>
-                    <form th:if="${estado.permiteCancelar(pedido)}" th:action="@{/pedidos/{n}/cancelar(n=${pedido.numero})}" method="post"
+                    <form th:if="${estado.permiteCancelar()}" th:action="@{/pedidos/{n}/cancelar(n=${pedido.numero})}" method="post"
                           onsubmit="return confirm('¿Seguro que desea cancelar este pedido?')">
                         <button class="btn btn-outline-danger" type="submit">Cancelar pedido</button>
                     </form>
-                    <form th:action="@{/pedidos/{n}/deshacer(n=${pedido.numero})}" method="post">
+                    <form th:if="${puedeDeshacer}" th:action="@{/pedidos/{n}/deshacer(n=${pedido.numero})}" method="post">
                         <button class="btn btn-outline-dark" type="submit">Deshacer última acción</button>
                     </form>
                 </div>
@@ -69,7 +69,7 @@
                         <label class="form-label" for="porcentaje">Descuento (%)</label>
                         <!-- Lista cerrada: un dato sensible no se escribe a mano -->
                         <select class="form-select" id="porcentaje" name="porcentaje">
-                            <option th:each="d : ${ {5, 10, 15, 20, 25, 30} }" th:value="${d}" th:text="${d} + ' %'">5 %</option>
+                            <option th:each="d : ${descuentosPermitidos}" th:value="${d}" th:text="${d} + ' %'">5 %</option>
                         </select>
                     </div>
                     <div class="col-5 d-grid">
@@ -80,7 +80,7 @@
                 <p class="ayuda mt-1 mb-0" th:if="${estado.permiteProcesar()}">Para cobrar, primero procese el pedido.</p>
             </div>
 
-            <div class="tarjeta mt-3" th:if="${estado.permiteCobrar(pedido)}">
+            <div class="tarjeta mt-3" th:if="${estado.permiteCobrar()}">
                 <h2 class="h6">Cobrar</h2>
                 <form th:action="@{/pedidos/{n}/pagar(n=${pedido.numero})}" method="post">
                     <div class="mb-2">

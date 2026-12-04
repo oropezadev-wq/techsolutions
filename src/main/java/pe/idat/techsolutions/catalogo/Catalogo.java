@@ -21,6 +21,7 @@ public class Catalogo implements Iterable<Producto> {
         return iterador(FiltroCatalogo.ninguno());
     }
 
+    // GRASP Creador: el catálogo guarda los productos, por eso él crea su iterador
     public Iterator<Producto> iterador(FiltroCatalogo filtro) {
         return new IteradorFiltrado(productos, filtro);
     }

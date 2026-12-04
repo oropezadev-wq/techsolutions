@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-// Patrón State: las acciones se delegan al estado actual del pedido
+// Patrón State: las acciones se delegan al estado actual del pedido (GRASP Polimorfismo: cada estado responde a su manera)
 // Patrón Memento: el pedido crea y restaura copias de su propio estado
 public class Pedido {
     private final int numero;
@@ -84,17 +84,18 @@ public class Pedido {
     }
 
     public void restaurar(PedidoMemento memento) {
+        // Primero el stock, que puede fallar; así, si falla, el pedido queda como estaba
         boolean teniaStockDescontado = estado.descuentaStock();
+        boolean tendraStockDescontado = memento.getEstado().descuentaStock();
+        if (teniaStockDescontado && !tendraStockDescontado) {
+            reponerStock();
+        } else if (!teniaStockDescontado && tendraStockDescontado) {
+            descontarStock();
+        }
         this.estado = memento.getEstado();
         this.lineas = new ArrayList<>(memento.getLineas());
         this.descuento = memento.getDescuento();
         this.pago = memento.getPago();
-        boolean tieneStockDescontado = estado.descuentaStock();
-        if (teniaStockDescontado && !tieneStockDescontado) {
-            reponerStock();
-        } else if (!teniaStockDescontado && tieneStockDescontado) {
-            descontarStock();
-        }
     }
 
     // GRASP Experto en información: el pedido conoce sus líneas, por eso calcula su propio total

@@ -7,7 +7,7 @@ public enum Rol {
     ADMINISTRADOR("Administrador", "catalogo", "reportes", "pasarelas", "precios"),
     GERENTE("Gerente", "catalogo", "pedidos", "productos", "reportes"),
     CONTADOR("Contador", "catalogo", "pedidos", "reportes"),
-    COMPRAS("Compras", "catalogo", "productos", "reportes"),
+    COMPRAS("Compras", "catalogo", "productos", "inventario", "reportes"),
     VENDEDOR("Vendedor", "catalogo", "ventas", "pedidos", "reportes");
 
     private final String nombre;

@@ -21,9 +21,11 @@ public interface EstadoPedido {
 
     boolean permiteDescuento();
 
-    boolean permiteCancelar(Pedido pedido);
+    boolean permiteCancelar();
 
-    boolean permiteCobrar(Pedido pedido);
+    boolean permiteCobrar();
+
+    boolean permiteDeshacer();
 
     String getNombre();
 }

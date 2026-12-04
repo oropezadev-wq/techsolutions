@@ -16,10 +16,10 @@ public class CrearPedidoComando extends ComandoBase {
         repositorio.guardar(pedido);
     }
 
+    // Un pedido registrado no se borra (baja lógica): si fue un error, se cancela
     @Override
-    public void deshacer() {
-        super.deshacer();
-        repositorio.eliminar(pedido.getNumero());
+    public boolean sePuedeDeshacer() {
+        return false;
     }
 
     @Override
