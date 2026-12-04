@@ -47,6 +47,10 @@ public class SesionInterceptor implements HandlerInterceptor {
         if (ruta.startsWith("/pedidos") && "POST".equals(request.getMethod())) {
             return "ventas";
         }
+        // Ver el stock es de Gerente y Compras; cambiar el mínimo o reponer, solo de Compras
+        if (ruta.startsWith("/productos") && "POST".equals(request.getMethod())) {
+            return "inventario";
+        }
         for (Map.Entry<String, String> entrada : SECCIONES.entrySet()) {
             if (ruta.startsWith(entrada.getKey())) {
                 return entrada.getValue();
