@@ -14,7 +14,7 @@
                 <th>Código</th>
                 <th>Producto</th>
                 <th class="num">Stock</th>
-                <th>Stock mínimo</th>
+                <th th:classappend="${usuarioActual.rol.puedeEntrar('inventario')} ? '' : 'num'">Stock mínimo</th>
                 <th th:if="${usuarioActual.rol.puedeEntrar('inventario')}">Reponer</th>
             </tr>
             </thead>
