@@ -55,6 +55,10 @@ public class DatosIniciales implements CommandLineRunner {
         producto("RED-001", "Router Wi-Fi 6", "Redes", "289.00", 14, 4);
         producto("RED-002", "Switch de 8 puertos", "Redes", "149.00", 10, 3);
         producto("RED-003", "Cable de red Cat 6 (30 m)", "Redes", "79.00", 25, 6);
+        producto("RED-004", "Access point para techo", "Redes", "389.00", 8, 2);
+        producto("RED-005", "Adaptador Wi-Fi USB", "Redes", "49.90", 35, 8);
+        producto("RED-006", "Repetidor de señal Wi-Fi", "Redes", "119.00", 16, 4);
+        producto("RED-007", "Patch panel de 24 puertos", "Redes", "259.00", 5, 2);
         producto("SOF-001", "Licencia antivirus 1 año", "Software", "119.00", 40, 10);
 
         LocalDateTime mesPasado = LocalDateTime.now().minusMonths(1).withDayOfMonth(10).withHour(10);
