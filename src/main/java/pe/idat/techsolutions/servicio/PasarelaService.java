@@ -6,7 +6,7 @@ import pe.idat.techsolutions.pago.RegistroPasarelas;
 
 import java.util.List;
 
-// Solo se ocupa de qué pasarelas están habilitadas; los precios van en PrecioService
+// GRASP Alta cohesión: solo se ocupa de qué pasarelas están habilitadas; los precios van en PrecioService
 @Service
 public class PasarelaService {
     private final RegistroPasarelas pasarelas;

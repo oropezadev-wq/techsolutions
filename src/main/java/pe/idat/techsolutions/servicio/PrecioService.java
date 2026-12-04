@@ -7,7 +7,7 @@ import pe.idat.techsolutions.precio.TipoEstrategia;
 
 import java.math.BigDecimal;
 
-// Solo se ocupa de la estrategia de precios vigente
+// GRASP Alta cohesión: solo se ocupa de la estrategia de precios vigente
 @Service
 public class PrecioService {
     private final CalculadoraPrecio calculadora;

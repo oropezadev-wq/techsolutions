@@ -12,6 +12,7 @@ import pe.idat.techsolutions.reporte.ServicioReportes;
 
 import java.time.YearMonth;
 
+// GRASP Controlador: recibe el pedido del reporte y lo delega en el proxy
 @Controller
 public class ReporteController {
     private final ServicioReportes reportes;

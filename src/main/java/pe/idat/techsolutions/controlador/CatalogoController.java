@@ -9,6 +9,7 @@ import pe.idat.techsolutions.catalogo.FiltroCatalogo;
 import pe.idat.techsolutions.servicio.PrecioService;
 import pe.idat.techsolutions.servicio.ProductoService;
 
+// GRASP Controlador: recibe la búsqueda de la pantalla y pide la página al catálogo
 @Controller
 public class CatalogoController {
     private static final int POR_PAGINA = 6;
