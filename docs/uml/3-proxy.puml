@@ -16,11 +16,13 @@ class ServicioReportesProxy <<Proxy>> {
   -real: ServicioReportesReal
   -cache: Map<YearMonth, ReporteFinanciero>
   +generar(usuario: Usuario, periodo: YearMonth): ReporteFinanciero
+  -obtener(usuario: Usuario, periodo: YearMonth): ReporteFinanciero
   -puedeVerCompleto(usuario: Usuario): boolean
 }
 class Usuario {
   -nombre: String
   -rol: Rol
+  +tieneRol(roles: Rol...): boolean
 }
 enum Rol {
   ADMINISTRADOR
@@ -30,15 +32,18 @@ enum Rol {
   VENDEDOR
 }
 class ReporteController
+class PedidoRepositorio
 ReporteController --> ServicioReportes
 ServicioReportes <|.. ServicioReportesReal
 ServicioReportes <|.. ServicioReportesProxy
 ServicioReportesProxy --> ServicioReportesReal : lo crea solo cuando hace falta
 ServicioReportesProxy ..> Usuario : valida el rol
+ServicioReportesReal --> PedidoRepositorio
 Usuario --> Rol
 note bottom of ServicioReportesProxy
   GERENTE y CONTADOR: reporte completo
   Otros roles: solo el resumen
   Sin sesión: acceso denegado
+  Caché: solo meses ya cerrados
 end note
 @enduml

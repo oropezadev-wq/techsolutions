@@ -9,29 +9,38 @@ title Command y Memento: acciones del pedido y deshacer (RF7 y RF8)
 interface ComandoPedido <<Command>> {
   +ejecutar()
   +deshacer()
+  +sePuedeDeshacer(): boolean
+  +isDeshecho(): boolean
   +getDescripcion(): String
+  +getPedido(): Pedido
 }
 abstract class ComandoBase {
   #pedido: Pedido
-  #respaldo: PedidoMemento
+  -respaldo: PedidoMemento
+  +ejecutar()
+  #{abstract} accion()
   +deshacer()
 }
-class CrearPedidoComando
+class CrearPedidoComando {
+  +sePuedeDeshacer(): boolean
+}
 class ProcesarPedidoComando
 class AplicarDescuentoComando {
   -porcentaje: BigDecimal
 }
 class CancelarPedidoComando
 class HistorialComandos <<Invoker>> {
-  -historial: Deque<ComandoPedido>
+  -historial: List<ComandoPedido>
   +ejecutar(c: ComandoPedido)
-  +deshacerUltimo()
-  +listar(): List<ComandoPedido>
+  +deshacerUltimo(numeroPedido: int): ComandoPedido
+  +hayAccionParaDeshacer(numeroPedido: int): boolean
+  +dePedido(numeroPedido: int): List<ComandoPedido>
 }
 class Pedido <<Originator>> {
   -estado: EstadoPedido
   -lineas: List<LineaPedido>
   -descuento: BigDecimal
+  -pago: String
   +guardar(): PedidoMemento
   +restaurar(m: PedidoMemento)
 }
@@ -39,8 +48,10 @@ class PedidoMemento <<Memento>> {
   -estado: EstadoPedido
   -lineas: List<LineaPedido>
   -descuento: BigDecimal
+  -pago: String
   -fecha: LocalDateTime
 }
+class PedidoRepositorio
 ComandoPedido <|.. ComandoBase
 ComandoBase <|-- CrearPedidoComando
 ComandoBase <|-- ProcesarPedidoComando
@@ -49,5 +60,10 @@ ComandoBase <|-- CancelarPedidoComando
 HistorialComandos o--> "*" ComandoPedido
 ComandoBase --> Pedido : receptor
 ComandoBase --> PedidoMemento : lo guarda antes de ejecutar
+CrearPedidoComando --> PedidoRepositorio : registra el pedido
 Pedido ..> PedidoMemento : crea y restaura
+note bottom of CrearPedidoComando
+  Registrar un pedido no se deshace:
+  si fue un error, se cancela
+end note
 @enduml

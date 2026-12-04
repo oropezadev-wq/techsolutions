@@ -7,31 +7,35 @@ skinparam defaultFontSize 13
 hide empty members
 title Adapter: pasarelas de pago (RF1 y RF2)
 interface PasarelaPago <<Target>> {
-  +pagar(monto: BigDecimal, cuenta: String): ResultadoPago
+  +pagar(montoSoles: BigDecimal, cuenta: String): ResultadoPago
   +getNombre(): String
+  +getDatoCuenta(): String
 }
 class PagoService <<Client>> {
   +cobrar(numeroPedido: int, pasarela: String, cuenta: String): ResultadoPago
 }
 class RegistroPasarelas {
-  -habilitadas: Map<String, Boolean>
+  -pasarelas: Map<String, PasarelaPago>
+  -deshabilitadas: Set<String>
+  +RegistroPasarelas(disponibles: List<PasarelaPago>)
   +habilitar(nombre: String)
   +deshabilitar(nombre: String)
   +obtener(nombre: String): PasarelaPago
+  +habilitadas(): List<PasarelaPago>
 }
 class PayPalAdapter <<Adapter>>
 class YapeAdapter <<Adapter>>
 class PlinAdapter <<Adapter>>
+class PagoEfectivoAdapter <<Adapter>>
 class PayPalApi <<Adaptee>> {
-  +sendPayment(usd: double, email: String): boolean
+  +sendPayment(amountUsd: double, email: String): String
 }
 class YapeApi <<Adaptee>> {
-  +transferir(celular: String, centimos: int): String
+  +transferir(celular: String, centimos: long): long
 }
 class PlinApi <<Adaptee>> {
-  +cobrar(numero: String, soles: BigDecimal): int
+  +cobrar(numero: String, soles: BigDecimal): String
 }
-class PagoEfectivoAdapter <<Adapter>>
 class PagoEfectivoApi <<Adaptee>> {
   +generarCip(monto: double, correo: String): Integer
 }

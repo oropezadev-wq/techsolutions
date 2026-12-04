@@ -9,6 +9,7 @@ title Strategy: políticas de precios (RF9 y RF10)
 interface EstrategiaPrecio <<Strategy>> {
   +calcular(producto: Producto, cantidad: int): BigDecimal
   +getNombre(): String
+  +getDescripcion(): String
 }
 class PrecioEstandar
 class PrecioConDescuento {
@@ -16,21 +17,33 @@ class PrecioConDescuento {
 }
 class PrecioDinamico {
   -temporadaAlta: boolean
-  -factorDemanda: BigDecimal
+  -RECARGO_TEMPORADA: BigDecimal
+  -RECARGO_DEMANDA: BigDecimal
+  -DESCUENTO_VOLUMEN: BigDecimal
 }
 class CalculadoraPrecio <<Context>> {
   -estrategia: EstrategiaPrecio
   +setEstrategia(e: EstrategiaPrecio)
   +precioDe(p: Producto, cantidad: int): BigDecimal
 }
+enum TipoEstrategia {
+  ESTANDAR
+  DESCUENTO
+  DINAMICO
+  +crear(porcentaje: BigDecimal, temporadaAlta: boolean): EstrategiaPrecio
+}
 class PrecioController {
-  +guardar(tipo: TipoEstrategia)
+  +guardar(tipo: TipoEstrategia, porcentaje: BigDecimal, temporadaAlta: boolean)
+}
+class PrecioService {
+  +cambiarEstrategia(tipo: TipoEstrategia, porcentaje: BigDecimal, temporadaAlta: boolean)
 }
 EstrategiaPrecio <|.. PrecioEstandar
 EstrategiaPrecio <|.. PrecioConDescuento
 EstrategiaPrecio <|.. PrecioDinamico
 CalculadoraPrecio o--> EstrategiaPrecio
-class PrecioService
+TipoEstrategia ..> EstrategiaPrecio : crea la elegida
 PrecioController --> PrecioService : el administrador elige
+PrecioService --> TipoEstrategia
 PrecioService --> CalculadoraPrecio
 @enduml

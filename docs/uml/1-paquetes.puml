@@ -10,6 +10,7 @@ package "controlador" as C
 package "servicio" as S
 package "modelo" as M
 package "repositorio" as R
+package "configuracion" as CF
 package "patrones" {
   package "pago (Adapter)" as PA
   package "reporte (Proxy)" as PR
@@ -19,12 +20,17 @@ package "patrones" {
   package "catalogo (Iterator)" as PI
 }
 C ..> S
+C ..> PR : interfaz ServicioReportes
+C ..> PI : pide la página
+C ..> PO : avisos del usuario
 S ..> M
 S ..> R
 S ..> PA
-S ..> PR
 S ..> PO
 S ..> PC
 S ..> PS
 S ..> PI
+PR ..> R
+M ..> PC : el pedido delega en su estado
+CF ..> S : datos de ejemplo
 @enduml

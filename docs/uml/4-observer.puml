@@ -26,7 +26,11 @@ class BandejaNotificaciones {
   +agregar(rol: Rol, mensaje: String)
   +deRol(rol: Rol): List<Notificacion>
 }
+class ProductoService {
+  -observadores: List<ObservadorStock>
+}
 Producto o--> "*" ObservadorStock
+ProductoService ..> Producto : le suscribe los observadores
 ObservadorStock <|.. AlertaGerente
 ObservadorStock <|.. AlertaCompras
 AlertaGerente --> BandejaNotificaciones
