@@ -13,7 +13,7 @@
     </div>
     <div th:replace="~{fragmentos/layout :: mensajes}"></div>
 
-    <form class="row g-2 mb-3" th:action="@{/catalogo}" method="get">
+    <form class="row g-2 mb-3" id="filtros" th:action="@{/catalogo}" method="get">
         <div class="col-md-6">
             <label class="visually-hidden" for="texto">Buscar</label>
             <input class="form-control" id="texto" name="texto" th:value="${texto}" placeholder="Buscar por nombre o código">
@@ -28,6 +28,7 @@
         <div class="col-md-2 d-grid">
             <button class="btn btn-outline-dark" type="submit">Filtrar</button>
         </div>
+        <div class="col-12 ayuda">La lista se filtra sola al elegir una categoría o al dejar de escribir.</div>
     </form>
 
     <div class="row g-3">
@@ -60,5 +61,21 @@
 </main>
 <footer th:replace="~{fragmentos/layout :: footer}"></footer>
 <th:block th:replace="~{fragmentos/layout :: scripts}"></th:block>
+<script>
+    // Filtra sin pulsar «Filtrar»: al elegir una categoría o 0,6 s después de dejar de escribir.
+    const filtros = document.getElementById('filtros');
+    const texto = document.getElementById('texto');
+    document.getElementById('categoria').addEventListener('change', () => filtros.submit());
+    let espera;
+    texto.addEventListener('input', () => {
+        clearTimeout(espera);
+        espera = setTimeout(() => filtros.submit(), 600);
+    });
+    // Al recargar, el cursor vuelve al final de la búsqueda para seguir escribiendo.
+    if (texto.value) {
+        texto.focus();
+        texto.setSelectionRange(texto.value.length, texto.value.length);
+    }
+</script>
 </body>
 </html>
